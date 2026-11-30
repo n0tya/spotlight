@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>いつか、スポットライトの下で。｜毎年1本のシュートで、ミニバスから NBA へ</title>
+  <meta name="description" content="ミニバスから引退まで、毎年1本ずつシュートを放ってバスケ人生を決める。ZONE に入れば一気に化ける。Bリーグ、海外、そして NBA へ。育てた選手はレジェンドミュージアムに残る。">
+  <meta name="theme-color" content="#1b2340">
+  <meta property="og:title" content="いつか、スポットライトの下で。">
+  <meta property="og:description" content="ライバルは同い年の3万人。毎年1本のシュートで、ミニバスから NBA まで駆け上がれ。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n0tya.github.io/spotlight/">
+  <meta property="og:image" content="https://n0tya.github.io/spotlight/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/museum.css">
+</head>
+<body>
+  <main id="app" class="app">
+
+    <!-- タイトル -->
+    <section id="title" class="screen on">
+      <div class="hero">
+        <h1 class="logo"><img src="assets/logo.webp" width="1200" height="412" alt="いつか、スポットライトの下で。"></h1>
+        <p class="hero-kicker">ライバルは同い年の <b>3万人</b></p>
+        <p class="hero-lead">ミニバスから引退まで、毎年シュートを1本。<br><b>ZONE</b> に入れば、一気に化ける。<br>目指すは Bリーグ、そして <b>NBA</b>。</p>
+      </div>
+
+      <div class="panel">
+        <label class="field-label" for="nameIn">名前</label>
+        <input id="nameIn" class="text-in" maxlength="12" placeholder="空欄ならランダムな名前で始まります" autocomplete="off">
+
+        <p class="field-label">ポジション</p>
+        <div id="posPick" class="pos-pick" role="radiogroup" aria-label="ポジション"></div>
+        <p id="posDesc" class="pos-desc"></p>
+
+        <button id="startBtn" class="btn-start" type="button">
+          <span>ティップオフ</span><small id="startSub">1回目の人生</small>
+        </button>
+        <p id="record" class="record"></p>
+      </div>
+
+      <button id="museumBtn" class="btn-museum" type="button">
+        <span class="bm-icon" aria-hidden="true"><img src="assets/badge-nba.png" alt=""></span>
+        <span class="bm-t"><b>LEGEND MUSEUM</b><small id="museumSub">レジェンドミュージアム</small></span>
+        <span class="bm-go" aria-hidden="true">›</span>
+      </button>
+
+      <details class="about">
+        <summary>3万人は、どこへ行く？</summary>
+        <div class="about-body">
+          <p class="fn-lead">同じ年に生まれた高校バスケ部員を <b>3万人</b> として、それぞれの舞台までたどり着く人数の目安です。ゲームの結末の出やすさは、この人数に近くなるよう、25万人分を試しに遊ばせて合わせています。</p>
+          <ol class="funnel">
+            <li style="--w:100"><span class="fn-k">高校バスケ部</span><span class="fn-v"><i class="fn-bar"></i><b>30,000人</b></span></li>
+            <li style="--w:86"><span class="fn-k">大学でも続ける</span><span class="fn-v"><i class="fn-bar"></i><b>5,400人</b></span></li>
+            <li style="--w:66"><span class="fn-k">関東1部の大学</span><span class="fn-v"><i class="fn-bar"></i><b>410人</b></span></li>
+            <li style="--w:52"><span class="fn-k">プロになる</span><span class="fn-v"><i class="fn-bar"></i><b>70人</b></span></li>
+            <li style="--w:49"><span class="fn-k">Bプレミア</span><span class="fn-v"><i class="fn-bar"></i><b>48人</b></span></li>
+            <li style="--w:27"><span class="fn-k">日本代表</span><span class="fn-v"><i class="fn-bar"></i><b>3人</b></span></li>
+            <li style="--w:26"><span class="fn-k">海外プロリーグ</span><span class="fn-v"><i class="fn-bar"></i><b>2〜3人</b></span></li>
+            <li style="--w:11"><span class="fn-k">NBA 2ウェイ</span><span class="fn-v"><i class="fn-bar"></i><b>0.3人</b></span></li>
+            <li style="--w:6"><span class="fn-k">NBA 本契約</span><span class="fn-v"><i class="fn-bar"></i><b>0.1人以下</b></span></li>
+          </ol>
+          <p class="fn-note">※ 棒の長さは人数の桁に合わせています(1人と3万人を同じ画面に並べるため)。<br>※ ゲームだけの仕掛けとして、250人に1人(3万人中 約120人)は「天才」として生まれます。</p>
+          <h3 class="fn-h">数字のもと</h3>
+          <ul class="src-list">
+            <li>3万人: 全国高等学校体育連盟が公表している男子バスケットボールの登録者数(3学年分)を、1学年分に割った概数。</li>
+            <li>プロ: 2026年1月の Bリーグ初のドラフトでは、志望届108人のうち指名は11人(<a href="https://sports.yahoo.co.jp/column/detail/2026013000007-spnavi" target="_blank" rel="noopener">スポーツナビ</a>)。ドラフト外の契約や下のリーグも含め、毎年プロになる日本人の数から見積もりました。</li>
+            <li>NBA: 公式戦のコートに立った日本人は、これまでに4人(<a href="https://number.bunshun.jp/articles/-/864215" target="_blank" rel="noopener">Number Web</a>)。</li>
+            <li>チーム名・人物はすべて作り話です。人数はおおよその目安で、公式の統計ではありません。</li>
+            <li>ゲームをよくするため、遊んだ結果(ポジション・能力・結末など。名前は含みません)を、だれか分からない形で記録しています。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ゲーム -->
+    <section id="game" class="screen">
+      <header class="g-top">
+        <button id="backBtn" class="icon-btn" type="button" aria-label="最初の画面へ">←</button>
+        <div class="g-when">
+          <div id="yearLabel" class="g-year">小学1年</div>
+          <div class="g-env"><span id="envLabel">地元のミニバス</span><span id="roleChip" class="chip" hidden></span></div>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="音のオンオフ">♪</button>
+      </header>
+
+      <ol id="track" class="track" aria-label="いまの学年"></ol>
+
+      <div class="g-row">
+      <div class="player" aria-hidden="true"><img id="playerImg" src="assets/player-kid-guard.png" alt=""></div>
+      <div class="g-stats">
+        <div class="stat"><span class="k">総合</span><b id="ovr">0</b></div>
+        <div class="stat"><span class="k">身長</span><b id="height">0</b><em>cm</em><i id="dh" class="pop"></i></div>
+        <div class="stat rank"><span class="k">同学年 30,000人中</span><b id="rank">-</b><em>位</em></div>
+      </div>
+      </div>
+
+      <div id="zoneBanner" class="zone-banner" aria-live="polite">ZONE</div>
+
+      <div id="reels" class="reels"></div>
+
+      <div id="proBoard" class="pro-board" hidden>
+        <div class="pro-head">
+          <span id="leagueBadge" class="league">B.PREMIER</span>
+          <div class="pro-team"><b id="teamName">-</b><small id="proMeta">-</small></div>
+        </div>
+        <div class="pro-reels">
+          <div class="preel"><span class="k">得点</span><div class="pwin"><b id="pPts">-</b></div></div>
+          <div class="preel"><span class="k">アシスト</span><div class="pwin"><b id="pAst">-</b></div></div>
+          <div class="preel"><span class="k">リバウンド</span><div class="pwin"><b id="pReb">-</b></div></div>
+        </div>
+        <div class="pro-foot"><span id="proRole" class="chip">-</span><span id="proPay">年俸 -</span></div>
+      </div>
+
+      <ul id="feed" class="feed" aria-live="polite"></ul>
+
+      <div class="g-bottom">
+        <button id="spinBtn" class="spin" type="button">
+          <span class="spin-ball" aria-hidden="true"></span>
+          <span class="spin-text"><b id="spinMain">シュート！</b><small id="spinSub">1年すすめる</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 結果 -->
+    <section id="result" class="screen">
+      <div id="card" class="card"></div>
+      <div class="r-actions">
+        <button id="againBtn" class="btn-start" type="button"><span>もう一度</span><small>最初の画面で名前・ポジションを選ぶ</small></button>
+        <div class="r-row">
+          <button id="shareBtn" class="btn-sub" type="button">X でシェア</button>
+          <button id="copyBtn" class="btn-sub" type="button">結果をコピー</button>
+        </div>
+        <button id="toMuseumBtn" class="btn-museum btn-museum-s" type="button" hidden>
+          <span class="bm-t"><b>ミュージアムを見る</b><small id="toMuseumSub">この選手を登録しました</small></span>
+          <span class="bm-go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- レジェンドミュージアム -->
+    <section id="museum" class="screen">
+      <header class="mu-top">
+        <button id="muBack" class="icon-btn" type="button" aria-label="最初の画面へ">←</button>
+        <h2 class="mu-head"><b>LEGEND MUSEUM</b><small>レジェンドミュージアム</small></h2>
+        <span id="muCount" class="mu-count"></span>
+      </header>
+      <nav id="muTabs" class="mu-tabs" role="tablist" aria-label="ミュージアムの部屋"></nav>
+      <div id="muBody" class="mu-body"></div>
+    </section>
+
+    <!-- 選手の詳細 -->
+    <div id="muSheet" class="modal mu-sheet-wrap" hidden>
+      <div id="msBody" class="sheet mu-sheet" role="dialog" aria-modal="true" aria-label="選手の詳細"></div>
+    </div>
+
+    <!-- 選択・お知らせ -->
+    <div id="modal" class="modal" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+        <p id="mKicker" class="m-kicker"></p>
+        <h2 id="mTitle" class="m-title"></h2>
+        <p id="mText" class="m-text"></p>
+        <div id="mOpts" class="m-opts"></div>
+      </div>
+    </div>
+
+    <!-- 大きな出来事のカットイン -->
+    <div id="cutin" class="cutin" hidden aria-live="polite">
+      <div class="cut-box"><img id="cutImg" alt=""><p id="cutText" class="cut-text"></p></div>
+    </div>
+
+    <div id="trophyPop" class="trophy-pop" role="status" aria-live="polite"><img id="tpImg" alt=""><span><small>実績解除！</small><b id="tpName"></b></span></div>
+    <div id="toast" class="toast" role="status"></div>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
