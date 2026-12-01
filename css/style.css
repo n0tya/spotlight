@@ -240,10 +240,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .c-path li { position: relative; padding: 3px 0 3px 6px; font-weight: 700; color: #dfe4f5; }
 .c-path li::before { content: ""; position: absolute; left: -20px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 .c-path li small { color: #b9c2e3; margin-right: 6px; font-weight: 700; }
-.c-brand { margin-top: 12px; text-align: right; }
-.c-brand img { width: 160px; height: auto; vertical-align: bottom; filter: drop-shadow(0 3px 0 rgba(0,0,0,.35)); }
+/* トレカ風: 上の帯・ランクの札・総合・レーダー */
+.c-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+.c-top img { width: 96px; height: auto; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+.c-top span { font-size: 11px; font-weight: 800; color: #b9c2e3; }
+.c-head-t { flex: 1; }
+.c-rank { flex: none; width: 60px; padding: 4px 0 6px; border-radius: 10px; background: rgba(0,0,0,.35); text-align: center; }
+.c-rank small { display: block; font-size: 9px; font-weight: 800; color: #b9c2e3; letter-spacing: .08em; }
+.c-rank b { display: block; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 32px; line-height: 1.1; background: linear-gradient(180deg, #fff, var(--rk1, #d9f3ff) 45%, var(--rk2, #58b3e8)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rk-legend .c-rank b { font-size: 14px; line-height: 2.6; background: linear-gradient(90deg, #ff4d7a, #ff9a3d, #ffe14a, #4dffa0, #4dc8ff, #a06bff); -webkit-background-clip: text; background-clip: text; }
+.rk-d { --rk1: #d5dcec; --rk2: #7d88a6; } .rk-c { --rk1: #d9f3ff; --rk2: #58b3e8; } .rk-b { --rk1: #e2ffd9; --rk2: #5cc46a; }
+.rk-a { --rk1: #fff0c2; --rk2: #e0a43a; } .rk-s { --rk1: #fff6d6; --rk2: #ff7a1a; }
+.card.rk-s::after, .card.rk-legend::after { content: ""; position: absolute; inset: -40%; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,240,200,.16) 47%, transparent 54%); animation: holo 3.6s ease-in-out infinite; }
+@keyframes holo { 0% { transform: translateX(-30%); } 100% { transform: translateX(30%); } }
+@media (prefers-reduced-motion: reduce) { .card.rk-s::after, .card.rk-legend::after { animation: none; } }
+.c-score { display: grid; grid-template-columns: 92px 1fr; gap: 8px; margin: 12px 0; }
+.c-score .c-rare .n { font-size: 19px; }
+.c-score .c-rare { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+.c-ovr { border-radius: 14px; background: rgba(255,255,255,.07); text-align: center; padding: 8px 0; }
+.c-ovr small { display: block; font-size: 10.5px; color: #b9c2e3; font-weight: 800; }
+.c-ovr b { display: block; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2; }
+.c-mid { display: grid; grid-template-columns: 128px 1fr; gap: 8px; align-items: center; margin: 6px 0 4px; }
+.c-radar { width: 100%; height: auto; overflow: visible; }
+.c-radar text { font-size: 7.5px; font-weight: 800; fill: #b9c2e3; }
+.c-mid .c-abil { grid-template-columns: 1fr; gap: 3px; margin: 0; }
+.c-mid .c-abil span { position: relative; padding-bottom: 5px; }
+.c-mid .c-abil i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #ff9a3d calc(var(--v) * 1%), rgba(255,255,255,.12) 0); }
 .r-actions { margin-top: 14px; display: grid; gap: 10px; }
-.r-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.r-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .r-credit { display: block; margin-top: 4px; padding: 10px 14px; border-radius: 12px; background: rgba(251,245,234,.92); font-size: 12px; line-height: 1.6; color: var(--ink-2); text-align: center; text-decoration: none; }
 .r-credit b { color: var(--ink); }
 .r-credit span { display: block; margin-top: 2px; font-weight: 800; color: #1d5fd1; text-decoration: underline; text-underline-offset: 3px; }
@@ -288,3 +312,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .app { padding-top: 24px; }
 }
 @media (min-height: 760px) { .reels { --ch: 78px; gap: 10px; } .cell { font-size: 32px; } .feed { min-height: 100px; } }
+@media (max-width: 400px) {
+  .card .c-k { font-size: 9.5px; letter-spacing: .02em; white-space: nowrap; }
+  .card .c-head .c-title { font-size: 19px; }
+  .c-head { gap: 8px; }
+  .c-badge { width: 60px; }
+  .c-rank { width: 52px; }
+}

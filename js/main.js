@@ -4,6 +4,7 @@ import { Sound } from "./sound.js";
 import { createFx } from "./fx.js";
 import { createStore } from "./museum-store.js";
 import { makeRecord, newId, BODY_OF } from "./museum-record.js";
+import { renderCardPNG, RANK_FRAME } from "./share-card.js";
 import { createMuseumUI } from "./museum-ui.js";
 import { checkTrophies } from "./museum-trophy.js";
 import { makePlay, sendPlay, deviceId } from "./telemetry.js";
@@ -305,50 +306,39 @@ function showResult() {
     const bestTier = store.get("bestTier", -1);
     if (S.tier >= bestTier) { store.set("bestTier", S.tier); store.set("best", S.title); }
   }
-  const rare = S.perCohort != null && S.perCohort > 0
-    ? (S.perCohort >= 1 ? `<div class="n">3万人中 約${fmt(S.perCohort)}人</div><small>${fmt(1 / S.rate)}人に1人の人生</small>` : `<div class="n">${fmt(1 / S.rate)}人に1人</div><small>同学年に1人いるかどうかの人生</small>`)
-    : `<div class="n">高校での順位 ${S.hsRank ? fmt(S.hsRank) + "位" : "-"}</div><small>同学年 30,000人中</small>`;
-  const path = [`<li><small>小学生</small>地元のミニバス</li>`];
-  const jh = L.path.find(k => ["u15", "jhElite", "jhLocal"].includes(k)), hs = L.path.find(k => ["prep", "u18", "hsElite", "hsLocal"].includes(k)), af = L.path.find(k => ["uniTop", "uniMid", "uniLocal", "ncaa", "corp", "quit", "pro"].includes(k));
-  if (jh) path.push(`<li><small>中学</small>${PATH_LABEL[jh]}</li>`);
-  if (hs) path.push(`<li><small>高校</small>${PATH_LABEL[hs]}${S.hsRank ? `(同学年 ${fmt(S.hsRank)}位)` : ""}</li>`);
-  if (af && af !== "quit") path.push(`<li><small>18歳</small>${PATH_LABEL[af]}</li>`);
-  if (L.path.includes("early")) path.push(`<li><small>大学</small>中退してプロへ</li>`);
-  if (L.pro) for (const m of L.pro.moves) path.push(`<li><small>${m.age}歳</small>${esc(E.LEAGUES[m.league].name)}「${esc(m.team)}」</li>`);
-  if (L.pro) { const last = L.pro.seasons[L.pro.seasons.length - 1]; if (last) path.push(`<li><small>${last.age}歳</small>引退</li>`); }
-  else if (L.outcome === "hs") path.push(`<li><small>18歳</small>高校で引退</li>`);
-  else if (L.outcome === "uni") path.push(`<li><small>22歳</small>大学で引退</li>`);
-  if (S.epilogue) path.push(`<li><small>その後</small>${esc(S.epilogue)}</li>`);
-  const grid = L.pro && S.career
-    ? `<div class="c-grid"><div><b>${S.seasons}</b><small>プロ年数</small></div><div><b>${S.career.pts}</b><small>通算 平均得点</small></div><div><b>${yen(S.earn)}</b><small>生涯年俸</small></div></div>
-       <div class="c-grid"><div><b>${fmt(S.career.g)}</b><small>出場試合</small></div><div><b>${S.career.ast}</b><small>平均アシスト</small></div><div><b>${S.jpn ? S.jpn + "回" : S.career.reb}</b><small>${S.jpn ? "日本代表" : "平均リバウンド"}</small></div></div>`
-    : `<div class="c-grid"><div><b>${S.height}</b><small>身長 cm</small></div><div><b>${Math.round(E.scoreOf(L))}</b><small>最終 総合</small></div><div><b>${tourBestLabel()}</b><small>最高成績</small></div></div>`;
-  $("card").className = "card t" + S.tier;
+  const rec = makeRecord(L);
+  const D = cardData(S, rec);
+  const grid3 = a => `<div class="c-grid">${a.map(([v, k]) => `<div><b>${esc(v)}</b><small>${esc(k)}</small></div>`).join("")}</div>`;
+  $("card").className = `card t${S.tier} rk-${rec.rank.toLowerCase()}`;
+  $("card").style.borderImageSource = `url("assets/${RANK_FRAME[rec.rank]}.png")`;
   $("card").innerHTML = `
+    <div class="c-top"><img src="assets/logo.webp" width="1200" height="412" alt="いつか、スポットライトの下で。"><span>${D.life}回目の人生</span></div>
     <div class="c-head">
-      <img class="c-badge" src="assets/badge-${esc(S.key || "hs")}.png" width="256" height="296" alt="">
+      <img class="c-badge" src="assets/badge-${esc(D.badge)}.png" width="256" height="296" alt="">
       <div class="c-head-t">
         <div class="c-k">BASKETBALL LIFE RESULT</div>
         <h2 class="c-title">${esc(S.title)}</h2>
         <p class="c-sub">${esc(S.sub)}</p>
       </div>
+      <div class="c-rank"><small>RANK</small><b>${rec.rank}</b></div>
     </div>
-    <div class="c-who"><b>${esc(L.name)}</b><span>${E.POS[L.pos].name} ／ ${S.height}cm ／ ${["早熟", "普通", "晩成"][L.gtype]}${L.genius ? ` ／ <i class="c-genius">天才</i>` : ""}</span></div>
-    <div class="c-rare">${rare}</div>
-    ${grid}
-    <div class="c-abil">${E.ABIL.map(([, nm], i) => `<span>${nm}<b>${E.gradeOf(L.vals[i])} ${L.vals[i]}</b></span>`).join("")}</div>
-    <ol class="c-path">${path.join("")}</ol>
-    <div class="c-brand"><img src="assets/logo.webp" width="1200" height="412" alt="いつか、スポットライトの下で。"></div>`;
+    <div class="c-who"><b>${esc(L.name)}</b><span>${esc(D.info)}${L.genius ? ` ／ <i class="c-genius">天才</i>` : ""}</span></div>
+    <div class="c-score"><div class="c-ovr"><small>総合</small><b>${D.ovr}</b></div><div class="c-rare"><div class="n">${esc(D.rareMain)}</div><small>${esc(D.rareSub)}</small></div></div>
+    <div class="c-mid">${radarSvg(D.abil)}<div class="c-abil">${D.abil.map(([nm, v, gr]) => `<span>${nm}<b>${gr} ${v}</b><i style="--v:${v}"></i></span>`).join("")}</div></div>
+    ${grid3(D.grid)}${D.grid2 ? grid3(D.grid2) : ""}
+    <ol class="c-path">${D.path.map(([k, t]) => `<li><small>${esc(k)}</small>${esc(t)}</li>`).join("")}</ol>`;
   show("result");
-  if (first && !AUTO) saveToMuseum();   // 確認用の自動プレイはミュージアムに入れない
+  if (first && !AUTO) saveToMuseum(rec);   // 確認用の自動プレイはミュージアムに入れない
+  // シェア・保存用の画像を先に作っておく
+  U.png = null; U.cardData = D;
+  renderCardPNG(D).then(b => { if (U.cardData === D) U.png = b; }).catch(e => console.warn("結果の画像を作れませんでした", e));
   if (S.tier >= 5) { Sound.jackpot(); fx.burst(160, undefined, true); }
   else if (S.tier >= 3) { Sound.fanfare(); fx.burst(80); }
   else Sound.trophy();
   U.result = S;
 }
 // ミュージアムへの自動登録(1つの人生につき1回)
-function saveToMuseum() {
-  const rec = makeRecord(L);
+function saveToMuseum(rec) {
   // 遊んだ結果を記録する(名前は送らない)。手元のパソコンでは ?fb を付けたときだけ送る
   if (!IS_LOCAL || QS.has("fb")) sendPlay(makePlay(L, rec, { did: deviceId(), plays: store.get("plays", 0) }));
   const res = museum.add(rec);
@@ -380,6 +370,42 @@ async function showTrophies(list) {
     await sleep(400);
   }
 }
+// 結果カードに描く中身(画面のカードと画像で同じものを使う)
+function cardData(S, rec) {
+  const known = S.perCohort != null && S.perCohort > 0;
+  const rareMain = known ? (S.perCohort >= 1 ? `3万人中 約${fmt(S.perCohort)}人` : `${fmt(1 / S.rate)}人に1人`) : `高校での順位 ${S.hsRank ? fmt(S.hsRank) + "位" : "-"}`;
+  const rareSub = known ? (S.perCohort >= 1 ? `${fmt(1 / S.rate)}人に1人の人生` : "同学年に1人いるかどうかの人生") : "同学年 30,000人中";
+  const path = [["小学生", "地元のミニバス"]];
+  const jh = L.path.find(k => ["u15", "jhElite", "jhLocal"].includes(k)), hs = L.path.find(k => ["prep", "u18", "hsElite", "hsLocal"].includes(k)), af = L.path.find(k => ["uniTop", "uniMid", "uniLocal", "ncaa", "corp", "quit", "pro"].includes(k));
+  if (jh) path.push(["中学", PATH_LABEL[jh]]);
+  if (hs) path.push(["高校", PATH_LABEL[hs] + (S.hsRank ? `(同学年 ${fmt(S.hsRank)}位)` : "")]);
+  if (af && af !== "quit") path.push(["18歳", PATH_LABEL[af]]);
+  if (L.path.includes("early")) path.push(["大学", "中退してプロへ"]);
+  if (L.pro) for (const m of L.pro.moves) path.push([`${m.age}歳`, `${E.LEAGUES[m.league].name}「${m.team}」`]);
+  if (L.pro) { const last = L.pro.seasons[L.pro.seasons.length - 1]; if (last) path.push([`${last.age}歳`, "引退"]); }
+  else if (L.outcome === "hs") path.push(["18歳", "高校で引退"]);
+  else if (L.outcome === "uni") path.push(["22歳", "大学で引退"]);
+  if (S.epilogue) path.push(["その後", S.epilogue]);
+  const pro = L.pro && S.career;
+  return {
+    rank: rec.rank, life: Math.max(1, store.get("plays", 0)), title: S.title, sub: S.sub, badge: S.key || "hs",
+    name: L.name, info: `${E.POS[L.pos].name} ／ ${S.height}cm ／ ${["早熟", "普通", "晩成"][L.gtype]}`, genius: !!L.genius,
+    ovr: rec.ovr, rareMain, rareSub,
+    abil: E.ABIL.map(([, nm], i) => [nm, L.vals[i], E.gradeOf(L.vals[i])]),
+    grid: pro ? [[String(S.seasons), "プロ年数"], [String(S.career.pts), "通算 平均得点"], [yen(S.earn), "生涯年俸"]]
+              : [[String(S.height), "身長 cm"], [String(Math.round(E.scoreOf(L))), "最終 総合"], [tourBestLabel(), "最高成績"]],
+    grid2: pro ? [[fmt(S.career.g), "出場試合"], [String(S.career.ast), "平均アシスト"], S.jpn ? [S.jpn + "回", "日本代表"] : [String(S.career.reb), "平均リバウンド"]] : null,
+    path, url: "n0tya.github.io/spotlight",
+  };
+}
+// 能力のレーダー(6角形)。角の名前は短くする
+const RADAR_LABEL = ["シュート", "ドリブル", "パス", "守備", "リバウンド", "身体"];
+function radarSvg(abil) {
+  const n = abil.length, c = 60, R = 40;
+  const xy = (i, r) => [c + r * Math.sin(i / n * Math.PI * 2), c - r * Math.cos(i / n * Math.PI * 2)];
+  const pts = (f) => abil.map((a, i) => xy(i, f(a)).map(v => v.toFixed(1)).join(",")).join(" ");
+  return `<svg class="c-radar" viewBox="0 0 120 120" aria-hidden="true">${[1, 0.66, 0.33].map(k => `<polygon points="${pts(() => R * k)}" fill="none" stroke="rgba(255,255,255,.18)"/>`).join("")}<polygon points="${pts(([, v]) => R * Math.max(0.06, v / 99))}" fill="rgba(255,150,60,.45)" stroke="#ff9a3d" stroke-width="2" stroke-linejoin="round"/>${abil.map(([nm], i) => { const [x, y] = xy(i, R + 11); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle">${RADAR_LABEL[i]}</text>`; }).join("")}</svg>`;
+}
 function tourBestLabel() {
   const b = L.tourBest; const hs = b.hs;
   if (b.uni >= 3) return b.uni >= 8 ? "大学日本一" : "大学選手権";
@@ -406,7 +432,22 @@ $("toMuseumBtn").onclick = () => { Sound.pick(); museumUI.open({ fresh: $("toMus
 $("muBack").onclick = () => { museumUI.closeDetail(); refreshTitle(); show("title"); };
 $("muteBtn").onclick = () => { const m = Sound.toggle(); $("muteBtn").classList.toggle("off", m); };
 $("muteBtn").classList.toggle("off", Sound.muted);
-$("shareBtn").onclick = () => { open(`https://x.com/intent/post?text=${encodeURIComponent(shareText())}&url=${encodeURIComponent(pageUrl())}`, "_blank", "noopener"); };
+// シェア: スマホなど画像を渡せるところでは画像つきで。できないときは文だけで X を開く
+$("shareBtn").onclick = async () => {
+  const file = U.png && new File([U.png], "spotlight-result.png", { type: "image/png" });
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: `${shareText()}\n${pageUrl()}` }); } catch { /* 取り消したときは何もしない */ }
+    return;
+  }
+  open(`https://x.com/intent/post?text=${encodeURIComponent(shareText())}&url=${encodeURIComponent(pageUrl())}`, "_blank", "noopener");
+};
+// 画像を保存
+$("saveBtn").onclick = () => {
+  if (!U.png) { toast("画像を作っています。少し待ってからもう一度押してください"); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(U.png); a.download = "spotlight-result.png";
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("画像を保存しました");
+};
 $("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText(shareText() + "\n" + pageUrl()); toast("コピーしました"); } catch { toast("コピーできませんでした"); } };
 document.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && $("game").classList.contains("on") && $("modal").hidden && document.activeElement === document.body) { e.preventDefault(); onSpin(); } });
 
